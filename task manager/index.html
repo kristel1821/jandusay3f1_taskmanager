@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>TASK MANAGER</h1>
+  </header>
+
+  <div class="top">
+    <input id="input" type="text" placeholder="Enter new task" />
+    <select id="priority">
+      <option value="low"> Low priority </option>
+      <option value="med"> Slight priority </option>
+      <option value="high"> Most priority </option>
+    </select>
+    <button id="a" onclick="performAction('add')">Add</button>
+    <input id="search" type="text" placeholder="Search a task" />
+    <button id="d" onclick="performAction('clear')">Delete</button>
+  </div>
+
+  <div class="box">
+    <div class="column" id="f_column">
+      <h2> Task to do </h2>
+    </div>
+    <div class="column" id="s_column">
+      <h2> On the process </h2>
+    </div>
+    <div class="column" id="t_column">
+      <h2> Completed </h2>
+    </div>
+  </div>
+
+  <script>
+    function performAction(action) {
+      switch (action) {
+        case 'add': {
+          addTask();
+          break;
+        }
+        case 'clear': {
+          deleteSearchedTasks();
+          break;
+        }
+        default: {
+          console.warn('Unknown action:', action);
+        }
+      }
+    }
+
+    function addTask() {
+      const text = document.getElementById('input').value.trim();
+      const prio = document.getElementById('priority').value;
+      if (!text) {
+        return;
+      }
+
+      const task = document.createElement('div');
+      task.className = `task priority-${prio}`;
+      task.textContent = text;
+
+
+      document.getElementById('f_column').appendChild(task);
+      document.getElementById('input').value = '';
+    }
+
+    function enableEdit(task) {
+      task.contentEditable = 'true';
+      task.focus();
+
+      function finishEdit() {
+        task.contentEditable = 'false';
+        task.removeEventListener('blur', finishEdit);
+      }
+      task.addEventListener('blur', finishEdit);
+
+      function onEnter(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          task.blur();
+          task.removeEventListener('keydown', onEnter);
+        }
+      }
+      task.addEventListener('keydown', onEnter);
+    }
+
+    function deleteSearchedTasks() {
+      const q = document.getElementById('search').value.toLowerCase();
+      if (q) {
+        document.querySelectorAll('.task').forEach(task => {
+          if (task.textContent.toLowerCase().includes(q)) {
+            task.remove();
+          }
+        });
+      }
+      document.getElementById('search').value = '';
+      filterTasks();
+    }
+
+    function filterTasks() {
+      const q = document.getElementById('search').value.toLowerCase();
+      document.querySelectorAll('.task').forEach(task => {
+        task.style.display = task.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+      });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.key === 'a') {
+        addTask();
+      } else if (e.ctrlKey && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        document.getElementById('search').focus();
+      }
+    });
+
+    document.getElementById('search').addEventListener('input', filterTasks);
+  </script>
+</body>
+</html>

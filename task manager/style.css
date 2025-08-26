@@ -1,0 +1,68 @@
+.header {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 30px;
+  text-align: center;
+  padding-bottom: 2%;
+}
+
+.top {
+  text-align: center;
+}
+
+#a {
+  background-color: green;
+}
+
+#d {
+  background-color: red;
+}
+
+.box {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  justify-content: center;
+}
+
+.column {
+  background: rgb(248, 241, 232);
+  border-radius: 10px;
+  box-shadow: rgba(118, 114, 114, 0.5) 0px 0px 5px;
+  flex: 1;
+  padding: 10px;
+  min-height: 300px;
+  margin-top: 5%;
+}
+
+.column h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: black;
+}
+
+.task {
+  background: #f8f9fa;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: grab;
+  border-left: 6px solid gray;
+}
+
+.priority-high {
+  border-left-color: red; 
+}
+.priority-med { 
+  border-left-color: yellow; 
+}
+.priority-low { 
+  border-left-color: green; 
+}
+
+.drag-over {
+  border: 2px;
+}
+
+.task[contenteditable="true"] {
+  outline: 2px solid;
+}
